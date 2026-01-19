@@ -181,28 +181,7 @@ voices.number | 1
       pc_rand_volume: 15
 </code></pre>
 <hr>
-<p>Vuoi che generi un documento Markdown con confronto visivo side-by-side di alcune configurazioni?</p></body></html>Perfetto, ora ho tutto chiaro. Procedo con la documentazione completa.
-
----
-
-# 📘 Stream YAML Reference - Documentazione Completa
-
-## Indice
-
-1. [[Struttura Minima](https://github.com/DMGiulioRomano/easy/wiki/_new#1-struttura-minima)](#1-struttura-minima)
-2. [[Parametri Globali Stream](https://github.com/DMGiulioRomano/easy/wiki/_new#2-parametri-globali-stream)](#2-parametri-globali-stream)
-3. [Sezione `grain`](#3-sezione-grain)
-4. [Sezione `pointer`](#4-sezione-pointer)
-5. [Sezione `pitch`](#5-sezione-pitch)
-6. [[Controllo Densità](https://github.com/DMGiulioRomano/easy/wiki/_new#6-controllo-densit%C3%A0)](#6-controllo-densità)
-7. [Sezione `voices`](#7-sezione-voices)
-8. [[Parametri Output](https://github.com/DMGiulioRomano/easy/wiki/_new#8-parametri-output)](#8-parametri-output)
-9. [Sezione `dephase`](#9-sezione-dephase)
-10. [[Sistema Envelope](https://github.com/DMGiulioRomano/easy/wiki/_new#10-sistema-envelope)](#10-sistema-envelope)
-11. [[Funzionalità Avanzate](https://github.com/DMGiulioRomano/easy/wiki/_new#11-funzionalit%C3%A0-avanzate)](#11-funzionalità-avanzate)
-12. [[Tabella Riassuntiva Bounds](https://github.com/DMGiulioRomano/easy/wiki/_new#12-tabella-riassuntiva-bounds)](#12-tabella-riassuntiva-bounds)
-
----
+</body></html>
 
 ## 1. Struttura Minima
 
