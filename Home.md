@@ -9,7 +9,6 @@
 <li><a href="#4-sezione-pointer">Sezione <code>pointer</code></a></li>
 <li><a href="#5-sezione-pitch">Sezione <code>pitch</code></a></li>
 <li><a href="#6-controllo-densit%C3%A0">Controllo Densità</a></li>
-<li><a href="#7-sezione-voices">Sezione <code>voices</code></a></li>
 <li><a href="#8-parametri-output">Parametri Output</a></li>
 <li><a href="#9-sezione-dephase">Sezione <code>dephase</code></a></li>
 <li><a href="#10-sistema-envelope">Sistema Envelope</a></li>
@@ -42,7 +41,6 @@ Con questa configurazione minima, tutti gli altri parametri assumono i valori di
 | `pitch.ratio` | `1.0` |
 | `volume` | `-6.0` dB |
 | `pan` | `0.0` gradi |
-| `voices.number` | `1` |
 
 ---
 
@@ -223,7 +221,6 @@ pointer:
 pointer:
   start: 0.0              # Posizione iniziale (secondi)
   speed: 1.0              # Velocità di scansione
-  jitter: 0.001           # Micro-variazione (secondi)
   offset_range: 0.0       # Macro-variazione (0-1, normalizzato)
   
   # Loop (opzionale)
@@ -258,18 +255,6 @@ pointer:
 # Accelerazione progressiva
 pointer:
   speed: [[0, 0.5], [10, 2.0]]
-```
-
-#### `jitter`
-- **Tipo:** Numero o Envelope
-- **Default:** `0.0`
-- **Bounds:** 0.0 - 10.0 secondi
-- **Descrizione:** Micro-variazione bipolare della posizione (±jitter)
-
-```yaml
-pointer:
-  speed: 1.0
-  jitter: 0.005           # Tremolo della testina ±5ms
 ```
 
 #### `offset_range`
@@ -466,88 +451,6 @@ distribution: [[0, 0.0], [10, 1.0]]
 
 ---
 
-## 7. Sezione `voices`
-
-Sistema multi-voce ispirato al DMX-1000 di Truax.
-
-### Configurazione Default (voce singola)
-```yaml
-voices:
-  number: 1
-```
-
-### Configurazione Completa
-```yaml
-voices:
-  number: 4               # Numero di voci simultanee
-  offset_pitch: 7.0       # Distanza armonica tra voci (semitoni)
-  pointer_offset: 0.1     # Distanza temporale tra voci (normalizzata)
-  pointer_range: 0.0      # Variazione stocastica pointer per voce
-```
-
-### Parametri
-
-#### `number`
-- **Tipo:** Numero o Envelope
-- **Default:** `1`
-- **Bounds:** 1 - 20
-- **Descrizione:** Numero di voci simultanee
-
-```yaml
-# Voci che aumentano e diminuiscono
-voices:
-  number: [[0, 1], [5, 8], [10, 1]]
-```
-
-#### `offset_pitch`
-- **Tipo:** Numero o Envelope
-- **Default:** `0.0`
-- **Bounds:** 0.0 - 24.0 semitoni
-- **Descrizione:** Distanza armonica base tra voci adiacenti
-
-**Pattern alternato +/-:**
-| Voice | Offset applicato |
-|-------|-----------------|
-| 0 | 0 (centro) |
-| 1 | +offset × 1 |
-| 2 | -offset × 1 |
-| 3 | +offset × 2 |
-| 4 | -offset × 2 |
-| ... | ... |
-
-```yaml
-voices:
-  number: 5
-  offset_pitch: 7         # Quinte: 0, +7, -7, +14, -14 semitoni
-```
-
-#### `pointer_offset`
-- **Tipo:** Numero o Envelope
-- **Default:** `0.0`
-- **Bounds:** 0.0 - 1.0 (normalizzato su durata sample)
-- **Descrizione:** Spostamento temporale tra voci (stesso pattern alternato)
-
-```yaml
-voices:
-  number: 4
-  pointer_offset: 0.25    # Voci sfasate nel tempo
-```
-
-#### `pointer_range`
-- **Tipo:** Numero o Envelope
-- **Default:** `0.0`
-- **Bounds:** 0.0 - 1.0
-- **Descrizione:** Variazione stocastica aggiuntiva per ogni voce
-
-```yaml
-voices:
-  number: 4
-  pointer_offset: 0.1
-  pointer_range: 0.05     # Ogni voce "trema" leggermente
-```
-
----
-
 ## 8. Parametri Output
 
 Controllo del volume e della posizione stereo.
@@ -684,7 +587,7 @@ streams:
   - stream_id: "glitch_texture"
     onset: 0.0
     duration: 30.0
-    sample: "voice.wav"
+    sample: "pippo.wav"
     
     grain:
       duration: 0.05
@@ -754,10 +657,9 @@ volume:
 #### `step`
 Valori a gradini (sample-and-hold). Utile per cambi discreti.
 ```yaml
-voices:
-  number:
-    type: step
-    points: [[0, 1], [5, 4], [10, 2]]
+volume:
+  type: step
+  points: [[0, 1], [5, 4], [10, 2]]
 ```
 
 ### Comportamento ai Bordi
@@ -827,7 +729,6 @@ streams:
 | `density` | 0.1 | 4000.0 | - | grani/s |
 | `distribution` | 0.0 | 1.0 | 0.0 | ratio |
 | `pointer.speed` | -100.0 | 100.0 | 1.0 | ratio |
-| `pointer.jitter` | 0.0 | 10.0 | 0.0 | secondi |
 | `pointer.offset_range` | 0.0 | 1.0 | 0.0 | normalizzato |
 | `pitch.ratio` | 0.125 | 8.0 | 1.0 | ratio |
 | `pitch.shift_semitones` | -36.0 | 36.0 | - | semitoni |
@@ -838,20 +739,12 @@ streams:
 | `pan` | -3600.0 | 3600.0 | 0.0 | gradi |
 | `pan_range` | 0.0 | 360.0 | 0.0 | gradi |
 
-### Parametri Voices
-
-| Parametro | Min | Max | Default | Unità |
-|-----------|-----|-----|---------|-------|
-| `voices.number` | 1 | 20 | 1 | count |
-| `voices.offset_pitch` | 0.0 | 24.0 | 0.0 | semitoni |
-| `voices.pointer_offset` | 0.0 | 1.0 | 0.0 | normalizzato |
-| `voices.pointer_range` | 0.0 | 1.0 | 0.0 | normalizzato |
 
 ### Parametri Dephase
 
-| Parametro | Min | Max | Default | Unità |
-|-----------|-----|-----|---------|-------|
-| `dephase.pc_rand_*` | 0.0 | 100.0 | None | % |
+volume
+pan
+
 
 ---
 
@@ -880,7 +773,6 @@ streams:
       
     pointer:
       speed: 0.5
-      jitter: 0.002
 ```
 
 ### Livello 3: Con Density e Pitch
@@ -963,7 +855,6 @@ streams:
     pointer:
       start: 0.0
       speed: [[0, 1], [0.3, 0.5], [0.7, 2], [1, 0.1]]
-      jitter: 0.003
       offset_range: [[0, 0], [0.5, 0.3], [1, 0]]
       loop_unit: normalized
       loop_start: 0.1
